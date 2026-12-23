@@ -127,7 +127,7 @@
         data: { datasets: [
           { data: focus, showLine: true, borderColor: c.focus, borderWidth: 1.5, pointBackgroundColor: c.focus,
             pointBorderColor: c.fundo, pointBorderWidth: 1.5, pointRadius: 5.5, pointHoverRadius: 7, pointHitRadius: 14 },
-          { data: realizado, showLine: true, borderColor: c.tinta, borderWidth: 3, pointRadius: 0, pointHitRadius: 0,
+          { data: realizado, showLine: true, borderColor: c.tinta, borderWidth: 3, pointRadius: 0, pointHitRadius: 0, order: -1,
             pointHoverRadius: 0 }
         ] },
         options: {
