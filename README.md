@@ -41,9 +41,9 @@ O projeto também mostra:
 - **Banco:** PostgreSQL via Docker, com `dbt-postgres` ([decisão 0002](docs/decisoes/0002-postgres-docker.md)).
 - **Bronze:** implementada ([decisão 0003](docs/decisoes/0003-desenho-bronze.md)).
 - **Silver:** implementada ([decisão 0004](docs/decisoes/0004-desenho-silver.md)).
-- **Gold:** próxima etapa.
+- **Gold:** tabela mensal de indicadores ([decisão 0005](docs/decisoes/0005-desenho-gold.md)).
 
-## Como rodar (até a camada silver)
+## Como rodar
 
 Pré-requisitos: Python 3.13 e Docker Desktop aberto. Comandos em PowerShell, na raiz do projeto.
 
@@ -76,11 +76,9 @@ Testes do script de ingestão:
 ├── docs/decisoes/        # registros de decisões (ADRs)
 ├── ingestao/             # script, séries e DDL da bronze
 ├── macros/               # regra de deduplicação e nomes de schema
-├── models/               # source bronze e modelos silver
+├── models/               # source bronze, modelos silver e gold
 ├── tests/dbt/            # testes genéricos do dbt
 ├── tests/ingestao/       # testes do script
 ├── docker-compose.yml    # PostgreSQL local
 └── dbt.ps1               # carrega o .env e chama o dbt
 ```
-
-A camada gold é a próxima etapa.
