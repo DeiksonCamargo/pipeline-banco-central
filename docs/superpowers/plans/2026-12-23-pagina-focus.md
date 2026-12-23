@@ -14,7 +14,7 @@
 
 - **Dólar fora da pontuação e da página.** O BC documenta a regra atual (média da PTAX de venda nos dias úteis de dezembro, em https://www.bcb.gov.br/controleinflacao/faqexpectativa), mas não achei documento dele com a data da mudança. O spec diz: sem isso, não é publicado. O dólar é coletado e fica na silver.
 - **Anos previstos a partir de 2012.** Para 2011 falta a pesquisa de 31/12/2010.
-- **IPCA desde 2010-01.** O chute de 31/12/2011 precisa dos 12 meses até novembro de 2011. As outras séries continuam em 2011-03.
+- **IPCA de 12 meses oficial (SGS 13522).** Compor as variações mensais já arredondadas dá 5,78 em 2022, e o oficial é 5,79.
 
 ## Global Constraints
 
@@ -34,11 +34,11 @@
 
 ### Task 1: Bronze e silver do Focus
 
-**Files:** criar `ingestao/extrair_focus.py`, `ingestao/focus.yml`, `models/silver/slv_focus_anual.sql`, `tests/ingestao/test_extrair_focus.py`; alterar `ingestao/ddl.sql`, `ingestao/extrair_sgs.py` (`conectar()`, `data_inicial` por série), `ingestao/series.yml`, `_sources.yml`, `_silver.yml`, `_unit_tests.yml`.
+**Files:** criar `ingestao/extrair_focus.py`, `ingestao/focus.yml`, `models/silver/slv_focus_anual.sql`, `tests/ingestao/test_extrair_focus.py`; alterar `ingestao/ddl.sql`, `ingestao/extrair_sgs.py` (`conectar()`), `ingestao/series.yml`, `_sources.yml`, `_silver.yml`, `_unit_tests.yml`.
 
 **Produces:** `montar_url(indicador, inicio, fim) -> str`; `resposta_valida(status, corpo) -> bool` (200, JSON e `value` não vazio); `bronze.focus_respostas(indicador, janela_inicio, janela_fim, ...)`; `slv_focus_anual(data_pesquisa, indicador, ano_previsto, mediana, media, respondentes, id_resposta, ingerido_em)`.
 
-- [ ] Testes de URL (acento codificado, `baseCalculo eq 0`), lista vazia como falha e `data_inicial` por série; ver falhar; implementar; ver passar.
+- [ ] Testes de URL (acento codificado, `baseCalculo eq 0`) e lista vazia como falha; ver falhar; implementar; ver passar.
 - [ ] Unit test da silver: revisão mais nova vence, status 500 fica de fora.
 - [ ] Carregar os dados reais, `.\dbt.ps1 build`, commit.
 

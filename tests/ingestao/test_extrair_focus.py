@@ -7,7 +7,6 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "ingestao"))
 
 import extrair_focus as focus  # noqa: E402
-import extrair_sgs as sgs  # noqa: E402
 
 
 class TestUrl(unittest.TestCase):
@@ -38,16 +37,6 @@ class TestRespostaValida(unittest.TestCase):
         ]:
             with self.subTest(status=status, corpo=corpo):
                 self.assertFalse(focus.resposta_valida(status, corpo))
-
-
-class TestInicioPorSerie(unittest.TestCase):
-    def test_serie_pode_comecar_antes_das_outras(self):
-        config = {"data_inicial": date(2011, 3, 1)}
-        self.assertEqual(sgs.inicio_da_serie(config, {"codigo": 432}), date(2011, 3, 1))
-        self.assertEqual(
-            sgs.inicio_da_serie(config, {"codigo": 433, "data_inicial": date(2010, 1, 1)}),
-            date(2010, 1, 1),
-        )
 
 
 if __name__ == "__main__":

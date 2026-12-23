@@ -18,7 +18,7 @@ models:
       - name: ipca_mes
         description: IPCA do mês (%). Nulo até o IBGE publicar.
       - name: ipca_12m
-        description: IPCA composto nos últimos 12 meses (%).
+        description: IPCA acumulado em 12 meses (%), como publicado.
       - name: juro_real
         description: (1 + Selic) / (1 + IPCA 12m) - 1, em %. Medida retrospectiva.
       - name: juros_credito
@@ -33,4 +33,70 @@ models:
         description: Inadimplência 12 meses após o mês da linha.
       - name: mes_fechado
         description: Falso no mês da carga, cujos valores ainda podem mudar.
+        data_tests: [not_null]
+  - name: gld_focus_vs_realizado
+    description: >
+      Mediana do Focus, chute simples ("fica como está") e realizado, por indicador, ano previsto e
+      horizonte. IPCA acumulado no ano (%) e meta Selic no fim do ano (% a.a.).
+    data_tests:
+      - chave_unica:
+          arguments: {colunas: [indicador, ano_previsto, horizonte_meses]}
+      - horizontes_completos
+    columns:
+      - name: indicador
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [IPCA, Selic]
+      - name: ano_previsto
+        data_tests: [not_null]
+      - name: horizonte_meses
+        description: Meses antes do fim do ano previsto (12, 6 ou 3).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [12, 6, 3]
+                quote: false
+      - name: data_limite
+        description: Último dia aceito para a pesquisa do horizonte.
+        data_tests: [not_null]
+      - name: data_pesquisa
+        description: Dia da pesquisa usada, a última até o limite.
+        data_tests: [not_null]
+      - name: focus
+        data_tests: [not_null]
+      - name: chute
+        description: Selic do dia da pesquisa, ou IPCA de 12 meses até o mês anterior.
+        data_tests: [not_null]
+      - name: realizado
+        description: Nulo enquanto o ano não fecha.
+      - name: erro_focus
+        description: Previsto menos realizado, em pontos percentuais.
+      - name: erro_chute
+        description: Chute menos realizado, em pontos percentuais.
+      - name: ano_fechado
+        data_tests: [not_null]
+  - name: gld_defasagem_credito
+    description: Correlação entre a variação mensal da Selic e a do crédito, com atraso de 0 a 24 meses.
+    data_tests:
+      - chave_unica:
+          arguments: {colunas: [serie, atraso_meses]}
+    columns:
+      - name: serie
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [juros_credito, inadimplencia]
+      - name: atraso_meses
+        data_tests:
+          - entre:
+              arguments: {minimo: 0, maximo: 24}
+      - name: correlacao
+        data_tests:
+          - not_null
+          - entre:
+              arguments: {minimo: -1, maximo: 1}
+      - name: pares
+        description: Quantidade de meses usados no cálculo.
         data_tests: [not_null]

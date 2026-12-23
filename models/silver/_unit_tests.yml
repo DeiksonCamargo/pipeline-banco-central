@@ -2,7 +2,7 @@ unit_tests:
   - name: silver_fica_com_a_versao_mais_recente
     description: >
       A revisão mais nova vence; respostas com erro e datas posteriores à carga ficam de fora.
-      Vale para os 5 modelos, que usam a mesma macro.
+      Vale para os 6 modelos do SGS, que usam a mesma macro.
     model: slv_meta_selic
     given:
       - input: source('bronze', 'sgs_respostas')

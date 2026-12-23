@@ -22,7 +22,7 @@ sources:
               - not_null
               - accepted_values:
                   arguments:
-                    values: [432, 433, 1, 20714, 21082]
+                    values: [432, 433, 13522, 1, 20714, 21082]
                     quote: false
           - name: ingerido_em
             data_tests: [not_null]

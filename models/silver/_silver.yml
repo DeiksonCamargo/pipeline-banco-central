@@ -38,6 +38,25 @@ models:
             data_tests: [not_null]
           - name: ingerido_em
             data_tests: [not_null]
+  - name: slv_ipca_12m
+    description: "IPCA acumulado em 12 meses (%), como publicado. SGS 13522."
+    columns:
+          - name: data_referencia
+            description: Data a que o valor se refere (dia 1 do mês).
+            data_tests:
+              - unique
+              - not_null
+              - sem_mes_faltando
+          - name: valor
+            data_tests:
+              - not_null
+              - entre:
+                  arguments: {minimo: 0, maximo: 20}
+          - name: id_resposta
+            description: Linha da bronze de onde veio o valor.
+            data_tests: [not_null]
+          - name: ingerido_em
+            data_tests: [not_null]
   - name: slv_dolar_venda
     description: "Dólar PTAX venda (R$/US$), dias úteis. SGS 1."
     columns:

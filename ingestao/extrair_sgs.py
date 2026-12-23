@@ -96,10 +96,6 @@ def conectar():
     )
 
 
-def inicio_da_serie(config, serie):
-    return serie.get("data_inicial", config["data_inicial"])
-
-
 def main():
     config = yaml.safe_load((PASTA / "series.yml").read_text(encoding="utf-8"))
     fim = datetime.now().date()
@@ -109,7 +105,7 @@ def main():
     with conectar() as conexao, requests.Session() as sessao:
         conexao.execute((PASTA / "ddl.sql").read_text(encoding="utf-8"))
         for serie in config["series"]:
-            for janela_inicio, janela_fim in janelas_anuais(inicio_da_serie(config, serie), fim):
+            for janela_inicio, janela_fim in janelas_anuais(config["data_inicial"], fim):
                 url = montar_url(serie["codigo"], janela_inicio, janela_fim)
                 status, corpo = buscar(sessao, url)
                 conexao.execute(
