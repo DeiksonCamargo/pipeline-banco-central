@@ -82,27 +82,34 @@ def sucesso(status, corpo):
     return status == 200 and corpo is not None and _e_json(corpo)
 
 
-def main():
+def conectar():
     import psycopg
 
     carregar_env()
-    config = yaml.safe_load((PASTA / "series.yml").read_text(encoding="utf-8"))
-    inicio = config["data_inicial"]
-    fim = datetime.now().date()
-    id_execucao = uuid.uuid4()
-    falhas = 0
-
-    with psycopg.connect(
+    return psycopg.connect(
         host=os.environ.get("POSTGRES_HOST", "127.0.0.1"),
         port=os.environ.get("POSTGRES_PORT", "5432"),
         dbname=os.environ["POSTGRES_DB"],
         user=os.environ["POSTGRES_USER"],
         password=os.environ["POSTGRES_PASSWORD"],
         autocommit=True,  # cada resposta é gravada assim que chega
-    ) as conexao, requests.Session() as sessao:
+    )
+
+
+def inicio_da_serie(config, serie):
+    return serie.get("data_inicial", config["data_inicial"])
+
+
+def main():
+    config = yaml.safe_load((PASTA / "series.yml").read_text(encoding="utf-8"))
+    fim = datetime.now().date()
+    id_execucao = uuid.uuid4()
+    falhas = 0
+
+    with conectar() as conexao, requests.Session() as sessao:
         conexao.execute((PASTA / "ddl.sql").read_text(encoding="utf-8"))
         for serie in config["series"]:
-            for janela_inicio, janela_fim in janelas_anuais(inicio, fim):
+            for janela_inicio, janela_fim in janelas_anuais(inicio_da_serie(config, serie), fim):
                 url = montar_url(serie["codigo"], janela_inicio, janela_fim)
                 status, corpo = buscar(sessao, url)
                 conexao.execute(

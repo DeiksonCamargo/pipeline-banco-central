@@ -23,3 +23,25 @@ unit_tests:
       format: sql
       rows: |
         select '2024-01-02'::date as data_referencia, 11.25::numeric as valor, 2::bigint as id_resposta, '2024-02-10 12:00+00'::timestamptz as ingerido_em
+  - name: focus_fica_com_a_carga_mais_recente
+    description: A carga mais nova vence; resposta com erro e a outra base de cálculo ficam de fora.
+    model: slv_focus_anual
+    given:
+      - input: source('bronze', 'focus_respostas')
+        format: sql
+        rows: |
+          select 1::bigint as id, 200 as status_http,
+                 '{"value":[{"Data":"2024-06-28","Indicador":"IPCA","DataReferencia":"2024","Mediana":4.0,"Media":4.1,"numeroRespondentes":150,"baseCalculo":0}]}'::jsonb as payload,
+                 '2024-07-01 12:00+00'::timestamptz as ingerido_em
+          union all
+          select 2, 200,
+                 '{"value":[{"Data":"2024-06-28","Indicador":"IPCA","DataReferencia":"2024","Mediana":3.9,"Media":4.0,"numeroRespondentes":null,"baseCalculo":0},{"Data":"2024-06-28","Indicador":"IPCA","DataReferencia":"2024","Mediana":9.9,"Media":9.9,"numeroRespondentes":9,"baseCalculo":1}]}'::jsonb,
+                 '2024-08-01 12:00+00'::timestamptz
+          union all
+          select 3, 500, '"indisponível"'::jsonb, '2024-08-02 12:00+00'::timestamptz
+    expect:
+      format: sql
+      rows: |
+        select '2024-06-28'::date as data_pesquisa, 'IPCA' as indicador, 2024 as ano_previsto,
+               3.9::numeric as mediana, 4.0::numeric as media, null::int as respondentes,
+               2::bigint as id_resposta, '2024-08-01 12:00+00'::timestamptz as ingerido_em

@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: bronze
-    description: Respostas cruas da API SGS, gravadas pelo script de ingestão (decisão 0003).
+    description: Respostas cruas das APIs do Banco Central, gravadas pelos scripts de ingestão (decisões 0003 e 0006).
     schema: bronze
     tables:
       - name: sgs_respostas
@@ -24,5 +24,26 @@ sources:
                   arguments:
                     values: [432, 433, 1, 20714, 21082]
                     quote: false
+          - name: ingerido_em
+            data_tests: [not_null]
+
+      - name: focus_respostas
+        description: Expectativas anuais do Focus, uma linha por indicador e ano de pesquisa.
+        config:
+          loaded_at_field: ingerido_em
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 35, period: day}
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
+          - name: id_execucao
+            data_tests: [not_null]
+          - name: indicador
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [IPCA, Selic, Câmbio]
           - name: ingerido_em
             data_tests: [not_null]

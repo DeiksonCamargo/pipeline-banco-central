@@ -1,8 +1,9 @@
-# Séries do SGS e início do histórico (decisão 0001)
+# Séries do SGS e início do histórico (decisão 0001).
+# O IPCA começa antes para ter 12 meses completos já em 2011 (decisão 0007).
 data_inicial: 2011-03-01
 series:
   - {codigo: 432, nome: meta_selic}
-  - {codigo: 433, nome: ipca_mensal}
+  - {codigo: 433, nome: ipca_mensal, data_inicial: 2010-01-01}
   - {codigo: 1, nome: dolar_venda}
   - {codigo: 20714, nome: juros_credito}
   - {codigo: 21082, nome: inadimplencia}

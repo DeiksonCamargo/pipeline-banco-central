@@ -94,3 +94,34 @@ models:
             data_tests: [not_null]
           - name: ingerido_em
             data_tests: [not_null]
+  - name: slv_focus_anual
+    description: Expectativas anuais do Focus por dia de pesquisa, indicador e ano previsto.
+    data_tests:
+      - chave_unica:
+          arguments: {colunas: [indicador, ano_previsto, data_pesquisa]}
+    columns:
+          - name: data_pesquisa
+            description: Dia do cálculo, com respostas dos 30 dias anteriores.
+            data_tests: [not_null]
+          - name: indicador
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [IPCA, Selic, Câmbio]
+          - name: ano_previsto
+            data_tests: [not_null]
+          - name: mediana
+            description: IPCA em %, Selic em % a.a., câmbio em R$/US$.
+            data_tests:
+              - not_null
+              - entre:
+                  arguments: {minimo: 0, maximo: 30}
+          - name: media
+          - name: respondentes
+            description: Nulo nas pesquisas antigas, que a fonte publica sem a contagem.
+          - name: id_resposta
+            description: Linha da bronze de onde veio o valor.
+            data_tests: [not_null]
+          - name: ingerido_em
+            data_tests: [not_null]
