@@ -34,8 +34,13 @@ O projeto também mostra:
 
 ## Status
 
-🚧 Em construção: estrutura inicial criada. Fonte de dados e stack (banco/adapter do dbt)
-ainda a definir.
+🚧 Em construção.
+
+- **Fonte:** API pública SGS do Banco Central do Brasil. São 5 séries: Meta Selic, IPCA,
+  dólar, juros médios do crédito e inadimplência ([decisão 0001](docs/decisoes/0001-fonte-sgs-bcb.md)).
+- **Banco:** PostgreSQL via Docker, com `dbt-postgres` ([decisão 0002](docs/decisoes/0002-postgres-docker.md)).
+- **Bronze:** desenho aprovado, ainda não implementado ([decisão 0003](docs/decisoes/0003-desenho-bronze.md)).
+- **Silver e gold:** próximas etapas.
 
 ## Estrutura (prevista)
 
