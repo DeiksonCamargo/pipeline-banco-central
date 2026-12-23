@@ -136,3 +136,8 @@ Cada escolha tem um registro com contexto e alternativas em [`docs/decisoes/`](d
 ├── docker-compose.yml    # PostgreSQL local
 └── dbt.ps1               # carrega o .env e chama o dbt
 ```
+
+## Licença
+
+Código sob a [licença MIT](LICENSE). Os dados são do Banco Central do Brasil e seguem a
+licença ODbL.
