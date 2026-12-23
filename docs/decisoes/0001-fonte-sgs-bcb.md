@@ -1,7 +1,7 @@
 # 0001 — Fonte de dados: API SGS do Banco Central
 
 - **Data:** 2026-12-23
-- **Status:** aceita (código 433 ainda pendente de conferência)
+- **Status:** aceita
 
 ## Contexto
 O projeto precisa de uma fonte pública, sem dados de empresa nem dados pessoais, que
@@ -50,7 +50,7 @@ Conferidos no Portal de Dados Abertos do BCB (dadosabertos.bcb.gov.br):
 | 1 | ✅ "Taxa de câmbio - Livre - Dólar americano (venda) - diário" (PTAX), desde 1984. |
 | 20714 | ✅ Taxa média de juros das novas operações de crédito, total (livre + direcionado), % a.a., mensal, desde mar/2011. |
 | 21082 | ✅ Percentual da carteira com atraso superior a 90 dias, total (livre + direcionado), mensal, desde mar/2011. |
-| 433 | ⚠️ Não encontrado no catálogo de dados abertos. Precisa ser conferido no portal SGS ou na primeira chamada à API, antes de entrar na bronze. |
+| 433 | ✅ Fora do catálogo de dados abertos; conferido pela API: jan/2024 = 0,42, igual ao IPCA mensal publicado pelo IBGE. |
 
 O portal também informa que, desde 26/03/2025, consultas a séries diárias têm o volume
 limitado: no máximo 10 anos entre `dataInicial` e `dataFinal`. Isso confirma a decisão de
