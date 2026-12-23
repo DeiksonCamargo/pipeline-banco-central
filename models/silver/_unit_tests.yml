@@ -1,0 +1,25 @@
+unit_tests:
+  - name: silver_fica_com_a_versao_mais_recente
+    description: >
+      A revisão mais nova vence; respostas com erro e datas posteriores à carga ficam de fora.
+      Vale para os 5 modelos, que usam a mesma macro.
+    model: slv_meta_selic
+    given:
+      - input: source('bronze', 'sgs_respostas')
+        format: sql
+        rows: |
+          select 1::bigint as id, 432 as codigo_serie, 200 as status_http,
+                 '[{"data":"02/01/2024","valor":"11.75"}]'::jsonb as payload,
+                 '2024-01-10 12:00+00'::timestamptz as ingerido_em
+          union all
+          select 2, 432, 200,
+                 '[{"data":"02/01/2024","valor":"11.25"},{"data":"20/03/2024","valor":"10.75"}]'::jsonb,
+                 '2024-02-10 12:00+00'::timestamptz
+          union all
+          select 3, 432, 500, '{"erro":"indisponível"}'::jsonb, '2024-02-11 12:00+00'::timestamptz
+          union all
+          select 4, 433, 200, '[{"data":"01/01/2024","valor":"0.42"}]'::jsonb, '2024-02-11 12:00+00'::timestamptz
+    expect:
+      format: sql
+      rows: |
+        select '2024-01-02'::date as data_referencia, 11.25::numeric as valor, 2::bigint as id_resposta, '2024-02-10 12:00+00'::timestamptz as ingerido_em
