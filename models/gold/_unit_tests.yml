@@ -1,0 +1,55 @@
+unit_tests:
+  - name: gold_calcula_as_metricas_mensais
+    description: >
+      13 meses sintéticos (jan/2023 a jan/2024): IPCA composto, juro real, spread, variação do
+      dólar, Selic do fim do mês, inadimplência futura e mês ainda aberto.
+    model: gld_indicadores_mensais
+    given:
+      - input: ref('slv_meta_selic')
+        format: sql
+        rows: |
+          select (mes + d)::date as data_referencia, v::numeric as valor
+          from generate_series('2023-01-01'::date, '2024-01-01', interval '1 month') as mes,
+               (values (interval '0 day', 14.00), (interval '9 day', 13.75)) as x(d, v)
+      - input: ref('slv_ipca_mensal')
+        format: sql
+        rows: |
+          select mes::date as data_referencia, 1.00::numeric as valor
+          from generate_series('2023-01-01'::date, '2024-01-01', interval '1 month') as mes
+      - input: ref('slv_dolar_venda')
+        format: sql
+        rows: |
+          select (mes + d)::date as data_referencia,
+                 (case when mes = '2024-01-01' then v2 else 5.00 end)::numeric as valor,
+                 '2024-01-15 12:00+00'::timestamptz as ingerido_em
+          from generate_series('2023-01-01'::date, '2024-01-01', interval '1 month') as mes,
+               (values (interval '1 day', 5.40), (interval '2 day', 5.60)) as x(d, v2)
+      - input: ref('slv_juros_credito')
+        format: sql
+        rows: |
+          select mes::date as data_referencia, 40.00::numeric as valor
+          from generate_series('2023-01-01'::date, '2024-01-01', interval '1 month') as mes
+      - input: ref('slv_inadimplencia')
+        format: sql
+        rows: |
+          select ('2023-01-01'::date + make_interval(months => i))::date as data_referencia,
+                 i::numeric as valor
+          from generate_series(0, 12) as i
+    expect:
+      format: sql
+      rows: |
+        select
+          ('2023-01-01'::date + make_interval(months => i))::date as mes,
+          13.75::numeric as selic_meta,
+          (case when i = 12 then 5.5000 else 5.0000 end)::numeric as dolar_medio,
+          (case when i = 0 then null when i = 12 then 10.00 else 0.00 end)::numeric as dolar_variacao_pct,
+          1.00::numeric as ipca_mes,
+          (case when i >= 11 then 12.68 end)::numeric as ipca_12m,
+          (case when i >= 11 then 0.95 end)::numeric as juro_real,
+          40.00::numeric as juros_credito,
+          26.25::numeric as spread_credito_pp,
+          i::numeric as inadimplencia,
+          (case when i + 6 <= 12 then i + 6 end)::numeric as inadimplencia_6m_depois,
+          (case when i + 12 <= 12 then i + 12 end)::numeric as inadimplencia_12m_depois,
+          i < 12 as mes_fechado
+        from generate_series(0, 12) as i
