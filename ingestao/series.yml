@@ -1,0 +1,8 @@
+# Séries do SGS e início do histórico (decisão 0001)
+data_inicial: 2011-03-01
+series:
+  - {codigo: 432, nome: meta_selic}
+  - {codigo: 433, nome: ipca_mensal}
+  - {codigo: 1, nome: dolar_venda}
+  - {codigo: 20714, nome: juros_credito}
+  - {codigo: 21082, nome: inadimplencia}
