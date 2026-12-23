@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Respostas cruas da API SGS, gravadas pelo script de ingestão (decisão 0003).
+    schema: bronze
+    tables:
+      - name: sgs_respostas
+        description: Uma linha por requisição à API. Só recebe linhas novas.
+        config:
+          loaded_at_field: ingerido_em
+          freshness:
+            warn_after: {count: 7, period: day}
+            error_after: {count: 35, period: day}
+        columns:
+          - name: id
+            data_tests: [unique, not_null]
+          - name: id_execucao
+            data_tests: [not_null]
+          - name: codigo_serie
+            data_tests:
+              - not_null
+              - accepted_values:
+                  arguments:
+                    values: [432, 433, 1, 20714, 21082]
+                    quote: false
+          - name: ingerido_em
+            data_tests: [not_null]
