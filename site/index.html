@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="papel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quanto o Focus chega perto? | Deikson Camargo</title>
+<meta name="description" content="As previsões do mercado para a inflação e a Selic, comparadas com o que aconteceu desde 2012.">
+<meta property="og:title" content="Quanto o Focus chega perto? | Deikson Camargo">
+<meta property="og:description" content="As previsões do mercado para a inflação e a Selic, comparadas com o que aconteceu desde 2012.">
+<link rel="icon" type="image/png" href="/img/icone.png">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="focus.css">
+<script src="/js/tema.js"></script>
+</head>
+<body>
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="/index.html#topo"><i></i>Deikson Camargo</a>
+    <div class="nav-links">
+      <a href="/index.html#projetos">Projetos</a>
+      <a href="/index.html#trabalho">Trabalho</a>
+      <a href="/index.html#trajetoria">Trajetória</a>
+      <a href="/index.html#contato">Contato</a>
+      <button class="tema-btn" type="button">◐</button>
+      <a class="nav-cta" href="https://www.linkedin.com/in/deikson-camargo/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap focus">
+  <header class="abre">
+    <h1>Quanto o Focus chega perto?</h1>
+    <p>Toda semana o Banco Central publica o Focus, um resumo do que o mercado espera para a economia. Comparei o que se previa 12, 6 e 3 meses antes do fim de cada ano com o que de fato aconteceu.</p>
+  </header>
+
+  <p id="estado" role="status">Carregando os dados.</p>
+  <noscript><p>Os gráficos desta página precisam de JavaScript. Os números estão nos arquivos JSON do <a href="https://github.com/DeiksonCamargo/pipeline-medalhao-dbt/tree/main/site/dados">repositório</a>.</p></noscript>
+
+  <div id="conteudo" hidden>
+    <section class="funil" aria-labelledby="t-funil">
+      <div class="topo-grafico">
+        <h2 id="t-funil">Previsão e realizado, ano a ano</h2>
+        <div class="opcoes" role="group" aria-label="Indicador" data-opcao="funil">
+          <button type="button" value="IPCA" aria-pressed="true">IPCA</button>
+          <button type="button" value="Selic" aria-pressed="false">Selic</button>
+        </div>
+      </div>
+      <p class="leitura" id="l-funil"></p>
+      <ul class="legenda">
+        <li><i class="s-linha"></i>Realizado</li>
+        <li><i class="s-ponto"></i>Focus, da esquerda para a direita: 12, 6 e 3 meses antes</li>
+      </ul>
+      <div class="rolar" tabindex="0" role="region" aria-label="Gráfico com rolagem lateral"><div class="tela alta larga"><canvas id="g-funil" role="img"></canvas></div></div>
+      <details id="n-funil"><summary>Ver os números</summary></details>
+    </section>
+
+    <div class="abas" role="tablist" aria-label="Partes da análise">
+      <button role="tab" id="aba-panorama" aria-controls="panorama">Panorama</button>
+      <button role="tab" id="aba-credito" aria-controls="credito">Crédito</button>
+      <button role="tab" id="aba-previsoes" aria-controls="previsoes">Previsões</button>
+      <button role="tab" id="aba-chute" aria-controls="chute">Chute simples</button>
+      <button role="tab" id="aba-como" aria-controls="como">Como foi feito</button>
+    </div>
+
+    <section id="panorama" role="tabpanel" aria-labelledby="aba-panorama" tabindex="0">
+      <p class="leitura" id="l-panorama"></p>
+      <div class="quatro">
+        <div><h3>Meta Selic <small>% ao ano</small></h3><div class="tela baixa"><canvas id="g-selic" role="img"></canvas></div></div>
+        <div><h3>IPCA em 12 meses <small>%</small></h3><div class="tela baixa"><canvas id="g-ipca" role="img"></canvas></div></div>
+        <div><h3>Dólar, média do mês <small>R$</small></h3><div class="tela baixa"><canvas id="g-dolar" role="img"></canvas></div></div>
+        <div><h3>Inadimplência acima de 90 dias <small>% da carteira</small></h3><div class="tela baixa"><canvas id="g-inad" role="img"></canvas></div></div>
+      </div>
+      <details id="n-panorama"><summary>Ver os números</summary></details>
+    </section>
+
+    <section id="credito" role="tabpanel" aria-labelledby="aba-credito" tabindex="0" hidden>
+      <h2>O juro do crédito acompanha a Selic?</h2>
+      <p class="leitura" id="l-credito"></p>
+      <ul class="legenda">
+        <li><i class="s-linha"></i>Taxa média do crédito</li>
+        <li><i class="s-linha azul"></i>Meta Selic</li>
+      </ul>
+      <div class="tela"><canvas id="g-credito" role="img"></canvas></div>
+      <h2 class="sub">Quantos meses depois a relação é mais forte?</h2>
+      <p class="leitura" id="l-defasagem"></p>
+      <div class="duas">
+        <div><h3>Juros do crédito <small>correlação por meses de atraso</small></h3><div class="tela baixa"><canvas id="g-def-juros" role="img"></canvas></div></div>
+        <div><h3>Inadimplência <small>correlação por meses de atraso</small></h3><div class="tela baixa"><canvas id="g-def-inad" role="img"></canvas></div></div>
+      </div>
+      <p class="nota">A correlação vai de -1 a 1, e zero quer dizer que não há relação. Aqui ela compara variações de um mês para o outro. <b>Andar junto não prova que um causa o outro</b>: emprego, renda e regras do crédito também mudaram no período.</p>
+      <details id="n-credito"><summary>Ver os números</summary></details>
+    </section>
+
+    <section id="previsoes" role="tabpanel" aria-labelledby="aba-previsoes" tabindex="0" hidden>
+      <h2>Para que lado o Focus erra?</h2>
+      <div class="filtros">
+        <div class="opcoes" role="group" aria-label="Indicador" data-opcao="indicador">
+          <button type="button" value="IPCA" aria-pressed="true">IPCA</button>
+          <button type="button" value="Selic" aria-pressed="false">Selic</button>
+        </div>
+        <div class="opcoes" role="group" aria-label="Antecedência" data-opcao="horizonte">
+          <button type="button" value="12" aria-pressed="true">12 meses antes</button>
+          <button type="button" value="6" aria-pressed="false">6 meses antes</button>
+          <button type="button" value="3" aria-pressed="false">3 meses antes</button>
+        </div>
+      </div>
+      <p class="leitura" id="l-previsoes"></p>
+      <p class="nota">Previsto menos realizado, em pontos percentuais. Acima de zero, o Focus previu mais do que aconteceu. Abaixo de zero, previu menos.</p>
+      <div class="rolar" tabindex="0" role="region" aria-label="Gráfico com rolagem lateral"><div class="tela larga"><canvas id="g-previsoes" role="img"></canvas></div></div>
+      <details id="n-previsoes"><summary>Ver os números</summary></details>
+    </section>
+
+    <section id="chute" role="tabpanel" aria-labelledby="aba-chute" tabindex="0" hidden>
+      <h2>O Focus ganha de quem só repete o número de hoje?</h2>
+      <p class="leitura" id="l-chute"></p>
+      <ul class="legenda">
+        <li><i class="s-ponto"></i>Focus</li>
+        <li><i class="s-losango"></i>Chute simples: "fica como está"</li>
+      </ul>
+      <div class="tela"><canvas id="g-chute" role="img"></canvas></div>
+      <p class="nota">Erro médio em pontos percentuais, sem contar o sinal. Quanto mais à esquerda, mais perto do realizado.</p>
+      <div class="rolar" tabindex="0" role="region" aria-label="Tabela de comparação" id="placar"></div>
+      <p class="nota">O chute da Selic repete a meta do dia da pesquisa. O do IPCA repete a inflação dos 12 meses já publicados. Perto do fim do ano o Focus tem uma vantagem natural: já conhece boa parte da inflação do próprio ano, e o chute não usa essa informação. <b>São poucos anos, então uma diferença pequena pode ser acaso.</b></p>
+    </section>
+
+    <section id="como" role="tabpanel" aria-labelledby="aba-como" tabindex="0" hidden>
+      <div class="duas texto">
+        <div>
+          <h2>O caminho dos dados</h2>
+          <ol>
+            <li><b>Bronze.</b> A resposta das duas APIs do Banco Central, guardada sem mexer, com data e hora de cada carga.</li>
+            <li><b>Prata.</b> Datas e números tratados, sem repetição. Se o Banco Central revisa um valor, vale a versão mais nova.</li>
+            <li><b>Ouro.</b> Para cada ano, a última pesquisa até 31/12 do ano anterior, 30/06 e 30/09, ao lado do realizado e do chute simples.</li>
+            <li><b>Página.</b> Um script grava os arquivos que você está vendo. Não há servidor nem banco de dados no ar.</li>
+          </ol>
+          <h2>O que é conferido</h2>
+          <ul>
+            <li>Pesquisa feita depois da data limite nunca entra.</li>
+            <li>O chute só usa o que já estava publicado no dia.</li>
+            <li>Ano fechado precisa ter as três antecedências.</li>
+            <li>Ano em aberto aparece no gráfico, mas fica fora das médias.</li>
+          </ul>
+          <a class="btn btn-gh" href="https://github.com/DeiksonCamargo/pipeline-medalhao-dbt" target="_blank" rel="noopener">Ver repositório no GitHub <span class="arr">↗</span></a>
+        </div>
+        <div>
+          <h2>Limitações</h2>
+          <ul>
+            <li><b>O dólar não está nas previsões.</b> O Banco Central mudou a forma de medir o câmbio do fim do ano, e não encontrei um documento dele com a data da mudança. Sem isso, compararia previsões com a medida errada.</li>
+            <li>O Focus usado é a mediana das respostas dos 30 dias anteriores, então parte delas pode estar desatualizada.</li>
+            <li>São 14 anos, com choques fortes como 2015, 2020 e 2021. Poucos casos pesam muito na média.</li>
+            <li>Os dados mudam só quando rodo o processo de novo.</li>
+          </ul>
+          <h2>Fontes</h2>
+          <p>Banco Central do Brasil: <a href="https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado" target="_blank" rel="noopener">Expectativas de Mercado</a> e <a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener">séries temporais (SGS)</a> 1, 432, 433, 13522, 20714 e 21082, sob a licença ODbL.</p>
+          <p class="nota" id="datas"></p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p class="nota rodape">Projeto de estudo, não é recomendação de investimento. Achou um erro? <a href="https://github.com/DeiksonCamargo/pipeline-medalhao-dbt/issues" target="_blank" rel="noopener">Abra uma issue</a>.</p>
+</main>
+
+<footer class="wrap">
+  <span>Deikson Camargo · Sorocaba, SP</span>
+  <div class="foot-links">
+    <a href="/index.html#projetos">Projetos</a>
+    <a href="/index.html#trabalho">Trabalho</a>
+    <a href="/index.html#trajetoria">Trajetória</a>
+    <a href="/index.html#topo">Voltar ao topo ↑</a>
+  </div>
+</footer>
+<script src="/js/site.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha256-SERKgtTty1vsDxll+qzd4Y2cF9swY9BCq62i9wXJ9Uo=" crossorigin="anonymous"></script>
+<script src="focus.js"></script>
+</body>
+</html>
