@@ -38,9 +38,9 @@
 
 **Produces:** `montar_url(indicador, inicio, fim) -> str`; `resposta_valida(status, corpo) -> bool` (200, JSON e `value` não vazio); `bronze.focus_respostas(indicador, janela_inicio, janela_fim, ...)`; `slv_focus_anual(data_pesquisa, indicador, ano_previsto, mediana, media, respondentes, id_resposta, ingerido_em)`.
 
-- [ ] Testes de URL (acento codificado, `baseCalculo eq 0`) e lista vazia como falha; ver falhar; implementar; ver passar.
-- [ ] Unit test da silver: revisão mais nova vence, status 500 fica de fora.
-- [ ] Carregar os dados reais, `.\dbt.ps1 build`, commit.
+- [x] Testes de URL (acento codificado, `baseCalculo eq 0`) e lista vazia como falha; ver falhar; implementar; ver passar.
+- [x] Unit test da silver: revisão mais nova vence, status 500 fica de fora.
+- [x] Carregar os dados reais, `.\dbt.ps1 build`, commit.
 
 ### Task 2: Gold
 
@@ -48,10 +48,10 @@
 
 **Produces:** `gld_focus_vs_realizado(indicador, ano_previsto, horizonte_meses, data_limite, data_pesquisa, focus, chute, realizado, erro_focus, erro_chute, ano_fechado)`, com `horizonte_meses` 12, 6 ou 3; `gld_defasagem_credito(serie, atraso_meses, correlacao, pares)`, com `serie` `juros_credito` ou `inadimplencia`, sobre variações mensais.
 
-- [ ] Unit test: pesquisa posterior ao limite é ignorada; chute não usa IPCA do mês do horizonte nem Selic posterior; erros com sinal; ano aberto com realizado nulo; horizonte futuro ausente.
-- [ ] Unit test da defasagem: série deslocada em 2 meses dá correlação 1 no atraso 2.
-- [ ] Testes de dados: chave única, 3 horizontes por ano fechado, pesquisa a no máximo 10 dias do limite.
-- [ ] Conferir números à mão com fonte independente; commit.
+- [x] Unit test: pesquisa posterior ao limite é ignorada; chute não usa IPCA do mês do horizonte nem Selic posterior; erros com sinal; ano aberto com realizado nulo; horizonte futuro ausente.
+- [x] Unit test da defasagem: série deslocada em 2 meses dá correlação 1 no atraso 2.
+- [x] Testes de dados: chave única, 3 horizontes por ano fechado, pesquisa a no máximo 10 dias do limite.
+- [x] Conferir números à mão com fonte independente; commit.
 
 ### Task 3: Exportador
 
@@ -59,17 +59,17 @@
 
 **Produces:** `panorama.json` (séries mensais), `credito.json` (repasse e defasagem), `previsoes.json` (linhas da gold e `resumo` por indicador e horizonte: `anos`, `erro_medio_focus`, `erro_medio_chute`, `focus_mais_perto`, `empates`), `sobre.json` (data dos dados, contagens).
 
-- [ ] Testes: decimais viram número, nulo continua nulo, resumo ignora ano aberto, empate não conta como vitória, saída idêntica em duas execuções.
-- [ ] Implementar, gerar, commit.
+- [x] Testes: decimais viram número, nulo continua nulo, resumo ignora ano aberto, empate não conta como vitória, saída idêntica em duas execuções.
+- [x] Implementar, gerar, commit.
 
 ### Task 4: Página
 
 **Files:** criar `site/index.html`, `site/focus.css`, `site/focus.js`, `tests/site/test_site.py`, `.github/workflows/pagina.yml`.
 
-- [ ] Funil do erro como abertura; abas Panorama, Crédito, Previsões, Chute simples e Como foi feito, com teclado e endereço próprio (`#credito`).
-- [ ] Testes: sem travessão, sem recurso externo além do Chart.js com `integrity`, abas ligadas aos painéis, JSON com os campos usados.
-- [ ] Conferir em 1280 e 375 px, claro e escuro, sem rolagem lateral e sem erro no console; commit.
+- [x] Funil do erro como abertura; abas Panorama, Crédito, Previsões, Chute simples e Como foi feito, com teclado e endereço próprio (`#credito`).
+- [x] Testes: sem travessão, sem recurso externo além do Chart.js com `integrity`, abas ligadas aos painéis, JSON com os campos usados.
+- [x] Conferir em 1280 e 375 px, claro e escuro, sem rolagem lateral e sem erro no console; commit.
 
 ### Task 5: Registro
 
-- [ ] Decisões 0006 (Focus e dólar de fora) e 0007 (gold), README com resultado e limitações, busca de privacidade, suíte completa, commit.
+- [x] Decisões 0006 (Focus e dólar de fora) e 0007 (gold), README com resultado e limitações, busca de privacidade, suíte completa, commit.

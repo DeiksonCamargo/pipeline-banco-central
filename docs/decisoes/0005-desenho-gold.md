@@ -1,7 +1,7 @@
 # 0005 — Desenho da camada gold
 
 - **Data:** 2026-12-23
-- **Status:** aceita
+- **Status:** aceita (IPCA de 12 meses alterado pela decisão 0007)
 
 ## Contexto
 A análise cruza séries diárias e mensais para contar a história juros → inflação → crédito.
