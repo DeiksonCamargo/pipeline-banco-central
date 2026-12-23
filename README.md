@@ -40,9 +40,10 @@ O projeto também mostra:
   dólar, juros médios do crédito e inadimplência ([decisão 0001](docs/decisoes/0001-fonte-sgs-bcb.md)).
 - **Banco:** PostgreSQL via Docker, com `dbt-postgres` ([decisão 0002](docs/decisoes/0002-postgres-docker.md)).
 - **Bronze:** implementada ([decisão 0003](docs/decisoes/0003-desenho-bronze.md)).
-- **Silver e gold:** próximas etapas.
+- **Silver:** implementada ([decisão 0004](docs/decisoes/0004-desenho-silver.md)).
+- **Gold:** próxima etapa.
 
-## Como rodar (até a camada bronze)
+## Como rodar (até a camada silver)
 
 Pré-requisitos: Python 3.13 e Docker Desktop aberto. Comandos em PowerShell, na raiz do projeto.
 
@@ -66,7 +67,7 @@ Testes do script de ingestão:
 - Cada execução baixa o histórico inteiro de novo (sem carga incremental).
 - A ingestão é manual, sem agendamento.
 - O `jsonb` preserva o conteúdo da resposta, não o texto byte a byte.
-- Séries e datas futuras ou revisadas só são tratadas a partir da silver.
+- Datas removidas pela fonte continuam na silver; não há teste de buracos nas séries diárias.
 
 ## Estrutura
 
@@ -74,10 +75,12 @@ Testes do script de ingestão:
 .
 ├── docs/decisoes/        # registros de decisões (ADRs)
 ├── ingestao/             # script, séries e DDL da bronze
-├── models/bronze/        # source do dbt
+├── macros/               # regra de deduplicação e nomes de schema
+├── models/               # source bronze e modelos silver
+├── tests/dbt/            # testes genéricos do dbt
 ├── tests/ingestao/       # testes do script
 ├── docker-compose.yml    # PostgreSQL local
 └── dbt.ps1               # carrega o .env e chama o dbt
 ```
 
-As camadas silver e gold são as próximas etapas.
+A camada gold é a próxima etapa.
