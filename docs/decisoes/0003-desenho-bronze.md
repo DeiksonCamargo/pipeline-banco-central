@@ -54,3 +54,10 @@ Regras:
   versão mais recente (`ingerido_em`) de cada par (série, data).
 - Cada execução completa grava de novo todo o histórico. O volume é pequeno, então isso é
   aceitável. A carga incremental fica como melhoria futura.
+
+## Notas da implementação (2026-12-23)
+- `jsonb` preserva os valores, mas pode reorganizar espaços e ordem de chaves. O "exatamente
+  como veio" vale para o conteúdo, não para os bytes.
+- Resposta que não é JSON (ex.: página HTML de erro) é guardada como string JSON.
+- Se não houver resposta alguma, a linha é gravada com `status_http` e `payload` nulos.
+- Primeira carga: 80 requisições, todas com status 200.

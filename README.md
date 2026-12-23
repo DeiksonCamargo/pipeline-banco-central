@@ -39,17 +39,45 @@ O projeto também mostra:
 - **Fonte:** API pública SGS do Banco Central do Brasil. São 5 séries: Meta Selic, IPCA,
   dólar, juros médios do crédito e inadimplência ([decisão 0001](docs/decisoes/0001-fonte-sgs-bcb.md)).
 - **Banco:** PostgreSQL via Docker, com `dbt-postgres` ([decisão 0002](docs/decisoes/0002-postgres-docker.md)).
-- **Bronze:** desenho aprovado, ainda não implementado ([decisão 0003](docs/decisoes/0003-desenho-bronze.md)).
+- **Bronze:** implementada ([decisão 0003](docs/decisoes/0003-desenho-bronze.md)).
 - **Silver e gold:** próximas etapas.
 
-## Estrutura (prevista)
+## Como rodar (até a camada bronze)
+
+Pré-requisitos: Python 3.13 e Docker Desktop aberto. Comandos em PowerShell, na raiz do projeto.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+python ingestao\criar_env.py
+docker compose up -d --wait
+.\.venv\Scripts\python.exe ingestao\extrair_sgs.py
+.\dbt.ps1 build
+.\dbt.ps1 source freshness
+```
+
+Testes do script de ingestão:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests/ingestao
+```
+
+## Limitações conhecidas
+- Cada execução baixa o histórico inteiro de novo (sem carga incremental).
+- A ingestão é manual, sem agendamento.
+- O `jsonb` preserva o conteúdo da resposta, não o texto byte a byte.
+- Séries e datas futuras ou revisadas só são tratadas a partir da silver.
+
+## Estrutura
 
 ```
 .
-├── docs/
-│   └── decisoes/      # registros de decisões (ADRs)
-└── README.md
+├── docs/decisoes/        # registros de decisões (ADRs)
+├── ingestao/             # script, séries e DDL da bronze
+├── models/bronze/        # source do dbt
+├── tests/ingestao/       # testes do script
+├── docker-compose.yml    # PostgreSQL local
+└── dbt.ps1               # carrega o .env e chama o dbt
 ```
 
-As pastas do projeto dbt (`models/bronze`, `models/silver`, `models/gold`, `tests/`,
-`seeds/`, etc.) serão adicionadas nas próximas etapas.
+As camadas silver e gold são as próximas etapas.
