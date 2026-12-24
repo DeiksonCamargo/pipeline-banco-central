@@ -112,34 +112,30 @@
       ", em média, " + periodo + ". Três meses antes, o erro médio caiu para " + pontos(perto.erro_medio_focus) + ".";
     $("l-funil").textContent = frase;
 
-    var realizado = [], focus = [], recuo = { 12: -0.26, 6: 0, 3: 0.26 };
-    fechados.filter(function (l) { return l.horizonte_meses === 12; }).forEach(function (l) {
-      realizado.push({ x: l.ano_previsto - 0.42, y: l.realizado }, { x: l.ano_previsto + 0.42, y: l.realizado },
-                     { x: l.ano_previsto + 0.5, y: null });
-    });
-    linhas.forEach(function (l) {
-      focus.push({ x: l.ano_previsto + recuo[l.horizonte_meses], y: l.focus, linha: l });
-      if (l.horizonte_meses === 3) focus.push({ x: l.ano_previsto + 0.5, y: null });
-    });
+    // Um ponto por ano em cada linha, para as três seguirem contínuas. A previsão de 6 meses fica na tabela.
+    function serie(h, campo) {
+      return linhas.filter(function (l) { return l.horizonte_meses === h && (campo === "focus" || l.ano_fechado); })
+        .map(function (l) { return { x: l.ano_previsto, y: l[campo], linha: l }; });
+    }
     desenhar("g-funil", "Focus e realizado de " + ind + " por ano. " + frase, function (c) {
+      function linha(nome, dados, cor, largura, tracos) {
+        return { label: nome, data: dados, showLine: true, cubicInterpolationMode: "monotone", borderColor: cor,
+          backgroundColor: cor, borderWidth: largura, borderDash: tracos, pointRadius: 3.5, pointHoverRadius: 6,
+          pointHitRadius: 12 };
+      }
       return {
         type: "scatter",
         data: { datasets: [
-          { data: focus, showLine: true, borderColor: c.focus, borderWidth: 1.5, pointBackgroundColor: c.focus,
-            pointBorderColor: c.fundo, pointBorderWidth: 1.5, pointRadius: 5.5, pointHoverRadius: 7, pointHitRadius: 14 },
-          { data: realizado, showLine: true, borderColor: c.tinta, borderWidth: 3, pointRadius: 0, pointHitRadius: 0, order: -1,
-            pointHoverRadius: 0 }
+          linha("Realizado", serie(12, "realizado"), c.tinta, 3, []),
+          linha("Focus, 3 meses antes", serie(3, "focus"), c.focus, 2, []),
+          linha("Focus, 12 meses antes", serie(12, "focus"), c.focus, 1.5, [6, 4])
         ] },
         options: {
-          interaction: { mode: "nearest", intersect: true },
+          interaction: { mode: "x", intersect: false },
           scales: { x: eixoAnos(linhas), y: { beginAtZero: true, ticks: { callback: function (v) { return num(v, 0) + "%"; } } } },
           plugins: { tooltip: { callbacks: {
             title: function (i) { return i.length ? String(i[0].raw.linha.ano_previsto) : ""; },
-            label: function (i) {
-              var l = i.raw.linha;
-              return [l.horizonte_meses + " meses antes: " + num(l.focus) + "%"].concat(
-                l.ano_fechado ? ["Realizado: " + num(l.realizado) + "%", "Diferença: " + sinal(l.erro_focus)] : ["Ano em aberto"]);
-            }
+            label: function (i) { return i.dataset.label + ": " + num(i.raw.y) + "%"; }
           } } }
         }
       };

@@ -62,3 +62,4 @@ html[data-tema=grafite]{--focus:#5f86ff;--chute:#c98a1b;--fundo-grafico:#14161b}
 .texto ul,.texto ol{padding-left:1.2rem;margin-bottom:2.2rem}
 .texto li{margin-bottom:.6rem;max-width:60ch}
 .rodape{margin-top:3.4rem;padding-top:1.4rem;border-top:1px solid var(--line);max-width:none}
+.s-linha.tracejada{background:repeating-linear-gradient(90deg,var(--focus) 0 6px,transparent 6px 10px)}
