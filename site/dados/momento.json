@@ -1,0 +1,16 @@
+{
+ "selic": {
+  "valor": 13.75,
+  "consultado_em": "2026-12-24"
+ },
+ "focus_selic": {
+  "data": "2026-12-18",
+  "ano": "2027",
+  "mediana": 12.75
+ },
+ "focus_ipca": {
+  "data": "2026-12-18",
+  "ano": "2027",
+  "mediana": 5.3765
+ }
+}
