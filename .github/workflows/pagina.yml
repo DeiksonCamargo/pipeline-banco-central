@@ -5,15 +5,45 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    # segunda, 14h UTC (11h em Brasília), depois da publicação do Focus
+    - cron: "0 14 * * 1"
 
 permissions:
   contents: read
 
 jobs:
+  atualizar:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python exportar/momento.py
+      # roda mesmo com falha parcial: o que foi buscado é gravado
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/dados/momento.json
+          if ! git diff --cached --quiet; then
+            git commit -m "dados: Selic e Focus da semana"
+            git push
+          fi
+
   testes:
+    needs: atualizar
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          # pega o commit feito pelo job atualizar
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
@@ -24,7 +54,7 @@ jobs:
       - run: python -m unittest discover -s tests/site
 
   publicar:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: ${{ !cancelled() && needs.testes.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     needs: testes
     runs-on: ubuntu-latest
     permissions:
@@ -35,6 +65,8 @@ jobs:
       url: ${{ steps.pages.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
