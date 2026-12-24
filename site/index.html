@@ -9,7 +9,7 @@
 <meta property="og:description" content="As previsões do mercado para a inflação e a Selic, comparadas com o que aconteceu desde 2012.">
 <link rel="icon" type="image/png" href="/img/icone.png">
 <link rel="stylesheet" href="/css/site.css?v=9">
-<link rel="stylesheet" href="focus.css?v=3">
+<link rel="stylesheet" href="focus.css?v=4">
 <script src="/js/tema.js"></script>
 </head>
 <body>
@@ -59,6 +59,7 @@
       <button role="tab" id="aba-credito" aria-controls="credito">Crédito</button>
       <button role="tab" id="aba-previsoes" aria-controls="previsoes">Previsões</button>
       <button role="tab" id="aba-chute" aria-controls="chute">Chute simples</button>
+      <button role="tab" id="aba-calculadora" aria-controls="calculadora">Calculadora</button>
       <button role="tab" id="aba-como" aria-controls="como">Como foi feito</button>
     </div>
 
@@ -123,6 +124,21 @@
       <p class="nota">O chute da Selic repete a meta do dia da pesquisa. O do IPCA repete a inflação dos 12 meses já publicados. Perto do fim do ano o Focus tem uma vantagem natural: já conhece boa parte da inflação do próprio ano, e o chute não usa essa informação. <b>São poucos anos, então uma diferença pequena pode ser acaso.</b></p>
     </section>
 
+    <section id="calculadora" role="tabpanel" aria-labelledby="aba-calculadora" tabindex="0" hidden>
+      <h2>É hora de comprar ou de esperar?</h2>
+      <p class="leitura" id="momento">Carregando a Selic e o Focus…</p>
+      <p class="nota">Coloque os seus números e a taxa que a loja ou o banco ofereceu. A conta é feita no seu navegador, nada é enviado nem salvo. É material de estudo, não é consultoria financeira.</p>
+      <div class="campos">
+        <label>Renda líquida por mês (R$)<input type="number" id="renda" min="0" inputmode="decimal"></label>
+        <label>Contas e parcelas de hoje (R$)<input type="number" id="contas" min="0" inputmode="decimal"></label>
+        <label>Preço do que quer comprar (R$)<input type="number" id="preco" min="0" inputmode="decimal"></label>
+        <label>Entrada (R$)<input type="number" id="entrada" min="0" inputmode="decimal"></label>
+        <label>Número de parcelas<input type="number" id="nparc" min="0" inputmode="decimal" step="1"></label>
+        <label>Juro da oferta (% ao mês)<input type="number" id="juro" min="0" inputmode="decimal" step="0.01"></label>
+      </div>
+      <div class="resultado" id="resultado" aria-live="polite"></div>
+    </section>
+
     <section id="como" role="tabpanel" aria-labelledby="aba-como" tabindex="0" hidden>
       <div class="duas texto">
         <div>
@@ -148,7 +164,7 @@
             <li><b>O dólar não está nas previsões.</b> O Banco Central mudou a forma de medir o câmbio do fim do ano, e não encontrei um documento dele com a data da mudança. Sem isso, compararia previsões com a medida errada.</li>
             <li>O Focus usado é a mediana das respostas dos 30 dias anteriores, então parte delas pode estar desatualizada.</li>
             <li>São 14 anos, com choques fortes como 2015, 2020 e 2021. Poucos casos pesam muito na média.</li>
-            <li>Os dados mudam só quando rodo o processo de novo.</li>
+            <li>Os gráficos mudam só quando rodo o processo de novo. A Selic e o Focus da calculadora são buscados toda segunda.</li>
           </ul>
           <h2>Fontes</h2>
           <p>Banco Central do Brasil: <a href="https://dadosabertos.bcb.gov.br/dataset/expectativas-mercado" target="_blank" rel="noopener">Expectativas de Mercado</a> e <a href="https://www3.bcb.gov.br/sgspub/" target="_blank" rel="noopener">séries temporais (SGS)</a> 1, 432, 433, 13522, 20714 e 21082, sob a licença ODbL.</p>
@@ -170,6 +186,7 @@
 </footer>
 <script src="/js/site.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" integrity="sha256-SERKgtTty1vsDxll+qzd4Y2cF9swY9BCq62i9wXJ9Uo=" crossorigin="anonymous"></script>
-<script src="focus.js?v=3"></script>
+<script src="focus.js?v=4"></script>
+<script src="calculadora.js?v=1"></script>
 </body>
 </html>

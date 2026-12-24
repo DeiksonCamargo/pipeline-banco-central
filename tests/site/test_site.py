@@ -7,6 +7,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 SITE = RAIZ / "site"
 HTML = (SITE / "index.html").read_text(encoding="utf-8")
 JS = (SITE / "focus.js").read_text(encoding="utf-8")
+CALC = (SITE / "calculadora.js").read_text(encoding="utf-8")
 
 
 def dados(nome):
@@ -15,7 +16,7 @@ def dados(nome):
 
 class TestPagina(unittest.TestCase):
     def test_sem_travessao(self):
-        for texto in (HTML, JS):
+        for texto in (HTML, JS, CALC):
             self.assertNotRegex(texto, "[\u2014\u2013]")
 
     def test_de_fora_so_o_chart_js_com_versao_fixa_e_integridade(self):
@@ -24,24 +25,36 @@ class TestPagina(unittest.TestCase):
         self.assertRegex(externos[0], r'chart\.js@\d+\.\d+\.\d+/.*integrity="sha256-[^"]{44}" crossorigin="anonymous"')
 
     def test_sem_rastreio_formulario_nem_email(self):
-        for texto in (HTML, JS):
+        for texto in (HTML, JS, CALC):
             self.assertNotRegex(texto, r"googletagmanager|google-analytics|document\.cookie|<form|[\w.]+@[\w-]+\.com")
 
     def test_cada_aba_abre_uma_parte_que_existe(self):
         abas = re.findall(r'role="tab" id="([^"]+)" aria-controls="([^"]+)"', HTML)
-        self.assertEqual(len(abas), 5)
+        self.assertEqual(len(abas), 6)
         for aba, painel in abas:
             self.assertIn(f'id="{painel}" role="tabpanel" aria-labelledby="{aba}"', HTML)
 
     def test_ids_usados_no_script_existem(self):
-        for i in set(re.findall(r'\$\("([\w-]+)"\)', JS)) | set(re.findall(r'"(g-[\w-]+)"', JS)):
+        for i in set(re.findall(r'\$\("([\w-]+)"\)', JS)) | set(re.findall(r'"(g-[\w-]+)"', JS)) | set(re.findall(r'\$\("([\w-]+)"\)', CALC)):
             self.assertIn(f'id="{i}"', HTML)
 
     def test_avisa_que_nao_e_recomendacao(self):
         self.assertIn("não é recomendação de investimento", HTML)
 
 
+    def test_calculadora_nao_guarda_nem_envia_o_que_foi_digitado(self):
+        self.assertNotRegex(CALC, r"localStorage|sessionStorage|sendBeacon|XMLHttpRequest|WebSocket")
+        self.assertEqual(re.findall(r"fetch\(([^)]*)\)", CALC), ['"dados/" + nome + ".json"'])
+        self.assertIn("não é consultoria financeira", HTML)
+
+
 class TestDados(unittest.TestCase):
+    def test_momento_tem_selic_e_focus_com_data(self):
+        momento = dados("momento")
+        self.assertEqual(set(momento["selic"]), {"valor", "consultado_em"})
+        for chave in ("focus_selic", "focus_ipca"):
+            self.assertEqual(set(momento[chave]), {"data", "ano", "mediana"})
+
     def test_previsoes_sem_dolar_e_com_tres_horizontes_por_ano_fechado(self):
         linhas = dados("previsoes")["linhas"]
         self.assertEqual({l["indicador"] for l in linhas}, {"IPCA", "Selic"})

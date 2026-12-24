@@ -63,3 +63,8 @@ html[data-tema=grafite]{--focus:#5f86ff;--chute:#c98a1b;--fundo-grafico:#14161b}
 .texto li{margin-bottom:.6rem;max-width:60ch}
 .rodape{margin-top:3.4rem;padding-top:1.4rem;border-top:1px solid var(--line);max-width:none}
 .s-linha.tracejada{background:repeating-linear-gradient(90deg,var(--focus) 0 6px,transparent 6px 10px)}
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.2rem 0}
+.campos label{display:flex;flex-direction:column;gap:.35rem;font-size:.92rem;font-weight:600}
+.campos input{font:inherit;font-weight:400;color:var(--ink);background:var(--fundo-grafico);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;width:100%;min-height:44px}
+.resultado{background:var(--fundo-grafico);border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.3rem;line-height:1.6;max-width:76ch}
+.resultado p,.resultado strong{display:block;margin:.3rem 0}

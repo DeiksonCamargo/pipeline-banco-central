@@ -318,7 +318,7 @@
   }
 
   // ---------- abas e filtros ----------
-  var PARTES = { panorama: panorama, credito: credito, previsoes: previsoes, chute: chute, como: function () {} };
+  var PARTES = { panorama: panorama, credito: credito, previsoes: previsoes, chute: chute, calculadora: function () {}, como: function () {} };
   var abas = todos("[role=tab]");
   function abrir(nome, focar) {
     if (!PARTES[nome]) nome = "panorama";
