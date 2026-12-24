@@ -8,6 +8,8 @@ A pergunta por trás dos dados: **como a Selic, a inflação e o câmbio se rela
 custo do crédito e a inadimplência?** E, desde a segunda fase: **quanto as previsões do
 mercado chegam perto do que acontece?**
 
+![Desenho do pipeline: as APIs SGS e Focus do Banco Central são lidas por scripts Python, que gravam o JSON cru na camada bronze do PostgreSQL em Docker. O dbt cria as camadas silver e gold e testa os dados. A gold vira arquivos JSON que alimentam a página web.](docs/desenho.webp)
+
 ## Resultado: quanto o Focus chega perto
 
 Erro médio (sem o sinal, em pontos percentuais) nos 14 anos de 2012 a 2025, contra o chute
