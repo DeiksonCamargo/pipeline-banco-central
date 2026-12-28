@@ -6,8 +6,9 @@ on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # segunda, 14h UTC (11h em Brasília), depois da publicação do Focus
-    - cron: "0 14 * * 1"
+    # segunda, 14h17 UTC (11h17 em Brasília), depois da publicação do Focus.
+    # Fora da hora cheia, quando o GitHub mais atrasa agendamentos.
+    - cron: "17 14 * * 1"
 
 permissions:
   contents: read
