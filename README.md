@@ -4,7 +4,7 @@ Projeto de portfólio que leva dados da API do Banco Central até uma tabela men
 para análise, em arquitetura medalhão (bronze → silver → gold), com Python, PostgreSQL e dbt.
 Usa só dados públicos e não precisa de conta nem de chave de API.
 
-**[Abrir a página](https://deiksoncamargo.github.io/pipeline-medalhao-dbt/)** · **[Dicionário de dados e linhagem](https://deiksoncamargo.github.io/pipeline-medalhao-dbt/docs/)** (dbt docs)
+**[Abrir a página](https://deiksoncamargo.github.io/pipeline-banco-central/)** · **[Dicionário de dados e linhagem](https://deiksoncamargo.github.io/pipeline-banco-central/docs/)** (dbt docs)
 
 A pergunta por trás dos dados: **como a Selic, a inflação e o câmbio se relacionam com o
 custo do crédito e a inadimplência?** E, desde a segunda fase: **quanto as previsões do

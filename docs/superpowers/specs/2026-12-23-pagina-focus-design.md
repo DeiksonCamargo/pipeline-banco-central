@@ -21,7 +21,7 @@ de visitantes (sem cookies nem analytics), expor credencial.
 | Endereço | Repositório | Conteúdo |
 |---|---|---|
 | `deiksoncamargo.github.io/` | `DeiksonCamargo.github.io` (novo) | o portfólio atual, refeito no mesmo conteúdo: apresentação, projetos, trabalho, trajetória, contato |
-| `deiksoncamargo.github.io/pipeline-medalhao-dbt/` | este | a página do projeto |
+| `deiksoncamargo.github.io/pipeline-banco-central/` | este | a página do projeto |
 
 Para quem visita é um site só: mesmo menu, mesmas cores e fontes. A folha de estilo fica no
 repositório do portfólio e a página do projeto a usa. Outros projetos entram do mesmo jeito.
@@ -97,7 +97,7 @@ em caso de erro.
 - HTML, CSS e JavaScript sem etapa de build, no padrão visual acima. Gráficos com Chart.js por CDN, versão fixa e
   verificação de integridade. Nada é instalado.
 - Publicação por GitHub Actions no GitHub Pages:
-  `https://deiksoncamargo.github.io/pipeline-medalhao-dbt/`.
+  `https://deiksoncamargo.github.io/pipeline-banco-central/`.
 - Precisa funcionar no celular.
 
 ## Testes

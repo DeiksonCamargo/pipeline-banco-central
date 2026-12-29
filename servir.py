@@ -10,7 +10,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 SITE = RAIZ / "site"
 PORTFOLIO = RAIZ.parent / "DeiksonCamargo.github.io"
-BASE = "/pipeline-medalhao-dbt/"
+BASE = "/pipeline-banco-central/"
 
 
 class Paginas(SimpleHTTPRequestHandler):
