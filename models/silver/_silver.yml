@@ -1,146 +1,198 @@
 version: 2
-
 models:
-  - name: slv_meta_selic
-    description: "Meta Selic (% a.a.), um valor por dia corrido. SGS 432."
-    columns:
-          - name: data_referencia
-            description: Data a que o valor se refere.
-            data_tests:
-              - unique
-              - not_null
-          - name: valor
-            data_tests:
-              - not_null
-              - entre:
-                  arguments: {minimo: 1, maximo: 30}
-          - name: id_resposta
-            description: Linha da bronze de onde veio o valor.
-            data_tests: [not_null]
-          - name: ingerido_em
-            data_tests: [not_null]
-  - name: slv_ipca_mensal
-    description: "IPCA, variação no mês (%). SGS 433."
-    columns:
-          - name: data_referencia
-            description: Data a que o valor se refere (dia 1 do mês).
-            data_tests:
-              - unique
-              - not_null
-              - sem_mes_faltando
-          - name: valor
-            data_tests:
-              - not_null
-              - entre:
-                  arguments: {minimo: -2, maximo: 3}
-          - name: id_resposta
-            description: Linha da bronze de onde veio o valor.
-            data_tests: [not_null]
-          - name: ingerido_em
-            data_tests: [not_null]
-  - name: slv_ipca_12m
-    description: "IPCA acumulado em 12 meses (%), como publicado. SGS 13522."
-    columns:
-          - name: data_referencia
-            description: Data a que o valor se refere (dia 1 do mês).
-            data_tests:
-              - unique
-              - not_null
-              - sem_mes_faltando
-          - name: valor
-            data_tests:
-              - not_null
-              - entre:
-                  arguments: {minimo: 0, maximo: 20}
-          - name: id_resposta
-            description: Linha da bronze de onde veio o valor.
-            data_tests: [not_null]
-          - name: ingerido_em
-            data_tests: [not_null]
-  - name: slv_dolar_venda
-    description: "Dólar PTAX venda (R$/US$), dias úteis. SGS 1."
-    columns:
-          - name: data_referencia
-            description: Data a que o valor se refere.
-            data_tests:
-              - unique
-              - not_null
-          - name: valor
-            data_tests:
-              - not_null
-              - entre:
-                  arguments: {minimo: 1, maximo: 10}
-          - name: id_resposta
-            description: Linha da bronze de onde veio o valor.
-            data_tests: [not_null]
-          - name: ingerido_em
-            data_tests: [not_null]
-  - name: slv_juros_credito
-    description: "Taxa média de juros do crédito (% a.a.). SGS 20714."
-    columns:
-          - name: data_referencia
-            description: Data a que o valor se refere (dia 1 do mês).
-            data_tests:
-              - unique
-              - not_null
-              - sem_mes_faltando
-          - name: valor
-            data_tests:
-              - not_null
-              - entre:
-                  arguments: {minimo: 10, maximo: 60}
-          - name: id_resposta
-            description: Linha da bronze de onde veio o valor.
-            data_tests: [not_null]
-          - name: ingerido_em
-            data_tests: [not_null]
-  - name: slv_inadimplencia
-    description: "Carteira com atraso acima de 90 dias (%). SGS 21082."
-    columns:
-          - name: data_referencia
-            description: Data a que o valor se refere (dia 1 do mês).
-            data_tests:
-              - unique
-              - not_null
-              - sem_mes_faltando
-          - name: valor
-            data_tests:
-              - not_null
-              - entre:
-                  arguments: {minimo: 1, maximo: 10}
-          - name: id_resposta
-            description: Linha da bronze de onde veio o valor.
-            data_tests: [not_null]
-          - name: ingerido_em
-            data_tests: [not_null]
-  - name: slv_focus_anual
-    description: Expectativas anuais do Focus por dia de pesquisa, indicador e ano previsto.
+- name: slv_meta_selic
+  description: Meta Selic (% a.a.), um valor por dia corrido. SGS 432.
+  columns:
+  - name: data_referencia
+    description: Data a que o valor se refere.
     data_tests:
-      - chave_unica:
-          arguments: {colunas: [indicador, ano_previsto, data_pesquisa]}
-    columns:
-          - name: data_pesquisa
-            description: Dia do cálculo, com respostas dos 30 dias anteriores.
-            data_tests: [not_null]
-          - name: indicador
-            data_tests:
-              - not_null
-              - accepted_values:
-                  arguments:
-                    values: [IPCA, Selic, Câmbio]
-          - name: ano_previsto
-            data_tests: [not_null]
-          - name: mediana
-            description: IPCA em %, Selic em % a.a., câmbio em R$/US$.
-            data_tests:
-              - not_null
-              - entre:
-                  arguments: {minimo: 0, maximo: 30}
-          - name: media
-          - name: respondentes
-            description: Nulo nas pesquisas antigas, que a fonte publica sem a contagem.
-          - name: id_resposta
-            description: Linha da bronze de onde veio o valor.
-            data_tests: [not_null]
-          - name: ingerido_em
-            data_tests: [not_null]
+    - unique
+    - not_null
+  - name: valor
+    description: Valor da série, na unidade dita na descrição da tabela.
+    data_tests:
+    - not_null
+    - entre:
+        arguments:
+          minimo: 1
+          maximo: 30
+  - name: id_resposta
+    description: Linha da bronze de onde veio o valor.
+    data_tests:
+    - not_null
+  - name: ingerido_em
+    description: Quando a resposta foi gravada na bronze.
+    data_tests:
+    - not_null
+- name: slv_ipca_mensal
+  description: IPCA, variação no mês (%). SGS 433.
+  columns:
+  - name: data_referencia
+    description: Data a que o valor se refere (dia 1 do mês).
+    data_tests:
+    - unique
+    - not_null
+    - sem_mes_faltando
+  - name: valor
+    description: Valor da série, na unidade dita na descrição da tabela.
+    data_tests:
+    - not_null
+    - entre:
+        arguments:
+          minimo: -2
+          maximo: 3
+  - name: id_resposta
+    description: Linha da bronze de onde veio o valor.
+    data_tests:
+    - not_null
+  - name: ingerido_em
+    description: Quando a resposta foi gravada na bronze.
+    data_tests:
+    - not_null
+- name: slv_ipca_12m
+  description: IPCA acumulado em 12 meses (%), como publicado. SGS 13522.
+  columns:
+  - name: data_referencia
+    description: Data a que o valor se refere (dia 1 do mês).
+    data_tests:
+    - unique
+    - not_null
+    - sem_mes_faltando
+  - name: valor
+    description: Valor da série, na unidade dita na descrição da tabela.
+    data_tests:
+    - not_null
+    - entre:
+        arguments:
+          minimo: 0
+          maximo: 20
+  - name: id_resposta
+    description: Linha da bronze de onde veio o valor.
+    data_tests:
+    - not_null
+  - name: ingerido_em
+    description: Quando a resposta foi gravada na bronze.
+    data_tests:
+    - not_null
+- name: slv_dolar_venda
+  description: Dólar PTAX venda (R$/US$), dias úteis. SGS 1.
+  columns:
+  - name: data_referencia
+    description: Data a que o valor se refere.
+    data_tests:
+    - unique
+    - not_null
+  - name: valor
+    description: Valor da série, na unidade dita na descrição da tabela.
+    data_tests:
+    - not_null
+    - entre:
+        arguments:
+          minimo: 1
+          maximo: 10
+  - name: id_resposta
+    description: Linha da bronze de onde veio o valor.
+    data_tests:
+    - not_null
+  - name: ingerido_em
+    description: Quando a resposta foi gravada na bronze.
+    data_tests:
+    - not_null
+- name: slv_juros_credito
+  description: Taxa média de juros do crédito (% a.a.). SGS 20714.
+  columns:
+  - name: data_referencia
+    description: Data a que o valor se refere (dia 1 do mês).
+    data_tests:
+    - unique
+    - not_null
+    - sem_mes_faltando
+  - name: valor
+    description: Valor da série, na unidade dita na descrição da tabela.
+    data_tests:
+    - not_null
+    - entre:
+        arguments:
+          minimo: 10
+          maximo: 60
+  - name: id_resposta
+    description: Linha da bronze de onde veio o valor.
+    data_tests:
+    - not_null
+  - name: ingerido_em
+    description: Quando a resposta foi gravada na bronze.
+    data_tests:
+    - not_null
+- name: slv_inadimplencia
+  description: Carteira com atraso acima de 90 dias (%). SGS 21082.
+  columns:
+  - name: data_referencia
+    description: Data a que o valor se refere (dia 1 do mês).
+    data_tests:
+    - unique
+    - not_null
+    - sem_mes_faltando
+  - name: valor
+    description: Valor da série, na unidade dita na descrição da tabela.
+    data_tests:
+    - not_null
+    - entre:
+        arguments:
+          minimo: 1
+          maximo: 10
+  - name: id_resposta
+    description: Linha da bronze de onde veio o valor.
+    data_tests:
+    - not_null
+  - name: ingerido_em
+    description: Quando a resposta foi gravada na bronze.
+    data_tests:
+    - not_null
+- name: slv_focus_anual
+  description: Expectativas anuais do Focus por dia de pesquisa, indicador e ano previsto.
+  data_tests:
+  - chave_unica:
+      arguments:
+        colunas:
+        - indicador
+        - ano_previsto
+        - data_pesquisa
+  columns:
+  - name: data_pesquisa
+    description: Dia do cálculo, com respostas dos 30 dias anteriores.
+    data_tests:
+    - not_null
+  - name: indicador
+    description: IPCA, Selic ou Câmbio.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - IPCA
+          - Selic
+          - Câmbio
+  - name: ano_previsto
+    description: Ano a que a previsão se refere.
+    data_tests:
+    - not_null
+  - name: mediana
+    description: IPCA em %, Selic em % a.a., câmbio em R$/US$.
+    data_tests:
+    - not_null
+    - entre:
+        arguments:
+          minimo: 0
+          maximo: 30
+  - name: media
+    description: Média das respostas, na mesma unidade da mediana.
+  - name: respondentes
+    description: Nulo nas pesquisas antigas, que a fonte publica sem a contagem.
+  - name: id_resposta
+    description: Linha da bronze de onde veio o valor.
+    data_tests:
+    - not_null
+  - name: ingerido_em
+    description: Quando a resposta foi gravada na bronze.
+    data_tests:
+    - not_null
