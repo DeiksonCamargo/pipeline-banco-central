@@ -63,17 +63,17 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_DB: medalhao
-          POSTGRES_USER: medalhao
+          POSTGRES_DB: banco_central
+          POSTGRES_USER: banco_central
           POSTGRES_PASSWORD: so-no-ci
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U medalhao" --health-interval 5s --health-retries 20
+          --health-cmd "pg_isready -U banco_central" --health-interval 5s --health-retries 20
     env:
       POSTGRES_HOST: 127.0.0.1
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: medalhao
-      POSTGRES_USER: medalhao
+      POSTGRES_DB: banco_central
+      POSTGRES_USER: banco_central
       POSTGRES_PASSWORD: so-no-ci
     permissions:
       pages: write
@@ -94,7 +94,7 @@ jobs:
         continue-on-error: true
         run: |
           pip install -r requirements.txt
-          PGPASSWORD=$POSTGRES_PASSWORD psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U medalhao -d medalhao -f ingestao/ddl.sql
+          PGPASSWORD=$POSTGRES_PASSWORD psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U banco_central -d banco_central -f ingestao/ddl.sql
           cp profiles.yml.example profiles.yml
           dbt run --profiles-dir .
           dbt docs generate --static --profiles-dir .

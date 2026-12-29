@@ -1,4 +1,4 @@
-# Pipeline Medalhão com dbt: juros, inflação e crédito no Brasil
+# Pipeline Banco Central: juros, inflação e crédito no Brasil
 
 Projeto de portfólio que leva dados da API do Banco Central até uma tabela mensal pronta
 para análise, em arquitetura medalhão (bronze → silver → gold), com Python, PostgreSQL e dbt.
@@ -109,7 +109,7 @@ Se o PowerShell bloquear o `dbt.ps1`, libere scripts só na janela atual com
 Para consultar o resultado:
 
 ```powershell
-docker compose exec postgres psql -U medalhao -d medalhao -P pager=off -c "select * from gold.gld_indicadores_mensais order by mes desc limit 12"
+docker compose exec postgres psql -U banco_central -d banco_central -P pager=off -c "select * from gold.gld_indicadores_mensais order by mes desc limit 12"
 ```
 
 Documentação e linhagem do dbt, no navegador:

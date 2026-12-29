@@ -1,5 +1,5 @@
 # Copie para profiles.yml (ignorado pelo git). As credenciais vêm de variáveis de ambiente.
-pipeline_medalhao:
+pipeline_banco_central:
   target: dev
   outputs:
     dev:
